@@ -55,13 +55,6 @@ const login = async (req, res) => {
 // Logout
 // =========================
 const logout = async (req, res) => {
-    const token = req.headers['authorization']?.split(' ')[1];
-    if (!token) return res.status(400).json({ message: 'Token requerido' });
-
-    const decoded = jwt.decode(token);
-    const expiresAt = new Date(decoded.exp * 1000);
-
-    await new TokenBlacklist({ token, expiresAt }).save();
     res.json({ message: 'Logout exitoso' });
 };
 

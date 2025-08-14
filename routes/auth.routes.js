@@ -23,12 +23,12 @@ const upload = multer({ storage });
 // Auth
 router.post('/register', upload.single('image'), register);
 router.post('/login', login);
-router.post('/logout', verifyToken, logout);
+router.post('/logout', logout);
 
 // Users
-router.get('/users', verifyToken, verifyRole('admin'), getAllUsers);
-router.get('/users/:id', verifyToken, getUserById);
-router.put('/users/:id', verifyToken, upload.single('image'), updateUser);
+router.get('/users', verifyRole('admin'), getAllUsers);
+router.get('/users/:id', getUserById);
+router.put('/users/:id', upload.single('image'), updateUser);
 router.put('/change-password', changePassword);
 
 module.exports = router;
